@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { Eye, EyeSlash } from "@gravity-ui/icons";
 import { authClient } from "@/lib/auth-client";
+import { Description, Label, Radio, RadioGroup } from "@heroui/react";
 
 export default function SignUpPage() {
     const [formData, setFormData] = useState({
@@ -12,6 +13,7 @@ export default function SignUpPage() {
         password: "",
         confirmPassword: "",
     });
+    const [role, setRole] = useState("seeker");
 
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -57,6 +59,7 @@ export default function SignUpPage() {
                 name,
                 email,
                 password,
+                role,
                 callbackUrl: "/",
             });
             console.log("Signup response:", { data, authError });
@@ -176,6 +179,29 @@ export default function SignUpPage() {
                                 {showConfirmPassword ? <EyeSlash width={20} height={20} /> : <Eye width={20} height={20} />}
                             </button>
                         </div>
+                    </div>
+                    <div className="flex flex-col gap-4">
+                        <Label>what is your role</Label>
+                        <RadioGroup defaultValue="seeker" name="role" onChange={value =>
+                            setRole(value)
+                        } orientation="horizontal">
+                            <Radio value="seeker">
+                                <Radio.Control>
+                                    <Radio.Indicator />
+                                </Radio.Control>
+                                <Radio.Content>
+                                    <Label>Job Seeker</Label>
+                                </Radio.Content>
+                            </Radio>
+                            <Radio value="recruiter">
+                                <Radio.Control>
+                                    <Radio.Indicator />
+                                </Radio.Control>
+                                <Radio.Content>
+                                    <Label>Recruiter</Label>
+                                </Radio.Content>
+                            </Radio>
+                        </RadioGroup>
                     </div>
 
                     <button
